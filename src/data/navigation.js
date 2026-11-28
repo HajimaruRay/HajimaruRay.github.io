@@ -4,5 +4,4 @@ export const navItems = [
     { to: '/portfolio', label: 'Portfolio' },
     { to: '/education', label: 'Educational Record' },
     { to: '/login', label: 'Login' },
-    //   { to: '/fuel', label: 'Fuel Calculator' },
 ]

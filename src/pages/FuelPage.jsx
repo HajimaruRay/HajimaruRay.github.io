@@ -18,11 +18,12 @@ export function FuelPage() {
     'mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-3'
 
   const calculate = () => {
-    const fuelPriceNum = Number(fuelPrice)
-    const priceAmountNum = Number(priceAmount)
-    const literAmountNum = Number(literAmount)
-    const kmPerLiterNum =
-      selector === 'Km/L' ? Number(kmPerLiter) : 100 / Number(kmPerLiter)
+    const fuelPriceNum = fuelPrice === '' ? NaN : Number(fuelPrice)
+    const priceAmountNum = priceAmount === '' ? NaN : Number(priceAmount)
+    const literAmountNum = literAmount === '' ? NaN : Number(literAmount)
+    const kmPerLiterNum = selector === 'Km/L' 
+    ? kmPerLiter === '' ? NaN : Number(kmPerLiter)
+    : kmPerLiter === '' ? NaN : 100 / Number(kmPerLiter)
 
     if (
       !Number.isNaN(fuelPriceNum) &&
@@ -53,14 +54,18 @@ export function FuelPage() {
       !Number.isNaN(kmPerLiterNum)
     ) {
       const totalPrice = literAmountNum * fuelPriceNum
+      const liters = totalPrice / fuelPriceNum
+      const distance = liters * kmPerLiterNum
 
       setResult(
-        `ราคาน้ำมัน ${fuelPriceNum} บาท/ลิตร\nจำนวนลิตรที่ต้องการเติม ${literAmountNum} ลิตร\nจะต้องเติมเป็นจำนวนเงิน ${totalPrice.toFixed(3)} บาท`,
+        `ราคาน้ำมัน ${fuelPriceNum} บาท/ลิตร\nจำนวนลิตรที่ต้องการเติม ${literAmountNum} ลิตร\nจะต้องเติมเป็นจำนวนเงิน ${totalPrice.toFixed(3)} บาท\nจะได้ระยะทางทั้งหมด ${distance.toFixed(3)} กิโลเมตร`,
       )
       return
     }
 
-    if (!Number.isNaN(fuelPriceNum) && !Number.isNaN(literAmountNum)) {
+    if (
+      !Number.isNaN(fuelPriceNum) && !
+      Number.isNaN(literAmountNum)) {
       const totalPrice = literAmountNum * fuelPriceNum
 
       setResult(

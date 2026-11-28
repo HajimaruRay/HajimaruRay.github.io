@@ -10,7 +10,11 @@ export function Navbar({ userName, isLoggingOut, onLogout }) {
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-ink px-5 py-4 text-white shadow-lg shadow-slate-950/10" data-testid="navbar">
       <div className="brand-block" data-testid="navbar-brand-block">
-        <button type="button" className="cursor-pointer border-0 bg-transparent p-0 font-display text-base font-semibold tracking-tight text-white transition-colors hover:text-orange-300" onClick={() => navigate('/')} data-testid="navbar-brand">
+        <button type="button" className="cursor-pointer border-0 bg-transparent p-0 font-display text-base font-semibold tracking-tight text-white transition-colors hover:text-orange-300" 
+        onClick={() => {
+          !isLoggedIn ? navigate('/') : navigate('/fuel')
+        }} 
+        data-testid="navbar-brand">
           Chonlatree Ketkorwoing
         </button>
       </div>
