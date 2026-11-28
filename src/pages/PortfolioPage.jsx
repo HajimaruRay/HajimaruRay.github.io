@@ -1,3 +1,16 @@
+const boldPortfolioItems = new Set([
+  '## Quality Assurance (Tech Intern) - TMBThanachart Public Company Limited (Mar 2026 - May 2026) ##',
+  'Automation Framework & Maintenance',
+  'Performance Optimization',
+  'CI/CD & Code Quality',
+  'Manual & Functional Testing',
+  '## Software Tester (Intern) - Move Plus Co., Ltd. (Oct 2025 - Mar 2026) ##',
+  'Manual Testing Experience',
+  'Testing Activities',
+  'Defect Management',
+  'Process & Collaboration',
+])
+
 const portfolioSections = [
   {
     title: 'Professional Summary',
@@ -11,7 +24,25 @@ const portfolioSections = [
   {
     title: 'Internship Experience',
     content: [
-      'Software Tester (Intern) - Move Plus Co., Ltd. (Oct 2025 - Present)',
+      '## Quality Assurance (Tech Intern) - TMBThanachart Public Company Limited (Mar 2026 - May 2026) ##',
+      'Automation Framework & Maintenance',
+      '•	Maintained and extended an end-to-end regression suite using Playwright and TypeScript with the Page Object Model (POM).',
+      '•	Stabilized flaky tests by refactoring locators to [data-testid] selectors and updating test data.',
+      '•	Implemented dynamic test data generation and reusable cleanup functions to keep tests independent and re-runnable.',
+      '•	Integrated a Mock Server to control test data conditions and cover scenarios that were hard to reproduce in the test environment.',
+      '•	Increased automation coverage to about 85% (199 of 234 test cases) across 9 regression suites.',
+      'Performance Optimization',
+      '•	Refactored the suite with the Playwright Fixture pattern, reducing full regression time from 6 hours to 3 hours.',
+      '•	Executed suites in parallel on Jenkins to shorten feedback time.',
+      'CI/CD & Code Quality',
+      '•	Ran automated suites locally and on Jenkins pipelines, with Allure Report for result analysis.',
+      '•	Used Git and GitLab with Merge Requests and team code review.',
+      'Manual & Functional Testing',
+      '-	Analyzed business requirements, wrote and reviewed test cases, and executed functional and regression tests.',
+      '-	Performed database verification with SQL.',
+      '-	Reported and tracked defects in Jira, then re-tested fixes with developers.',
+      '-	Worked in an Agile environment.',
+      '## Software Tester (Intern) - Move Plus Co., Ltd. (Oct 2025 - Mar 2026) ##',
       '• Designed and executed manual test cases based on system requirements',
       '• Performed functional and regression testing on web applications',
       '• Reported bugs and tracked issues using testing and documentation tools',
@@ -57,8 +88,6 @@ const portfolioSections = [
       '• Configured and tested basic GitLab CI/CD pipeline',
       '• Executed automated test scripts through CI to support continuous testing',
       'Code Repository',
-      'SaucedemoAutomateTest Github: Link!',
-      'Web Profile Github: Link!',
     ],
   },
 ]
@@ -82,7 +111,11 @@ export function PortfolioPage() {
           <h2 className="m-0 font-display text-2xl font-semibold text-ink" data-testid={`portfolio-section-heading-${section.title.toLowerCase().replaceAll(' ', '-')}`}>{section.title}</h2>
           <div className="mt-5 flex flex-col gap-2" data-testid={`portfolio-section-content-${section.title.toLowerCase().replaceAll(' ', '-')}`}>
             {section.content.map((item, index) => (
-              <p className="m-0 leading-relaxed text-muted" key={`${section.title}-${index}`} data-testid={`portfolio-item-${section.title.toLowerCase().replaceAll(' ', '-')}-${index}`}>{item}</p>
+              <p className="m-0 leading-relaxed text-muted" key={`${section.title}-${index}`} data-testid={`portfolio-item-${section.title.toLowerCase().replaceAll(' ', '-')}-${index}`}>
+                {boldPortfolioItems.has(item)
+                  ? <strong className="text-ink">{item}</strong>
+                  : item}
+              </p>
             ))}
           </div>
         </section>
